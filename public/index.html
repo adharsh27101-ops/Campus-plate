@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campus Plate: eat well within your budget</title>
+<meta name="description" content="Set your budget, pick your area, and get a full-day meal plan from the dishes your seniors trust.">
+<meta name="theme-color" content="#FC8019">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🍽️%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="logo" href="#top" aria-label="Campus Plate home">
+      <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#FC8019"/><circle cx="20" cy="21" r="11" fill="#fff"/><circle cx="20" cy="21" r="6.5" fill="#FC8019"/><path d="M8 8v9M11 8v9M14 8v9M11 17v15" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+      <span>Campus Plate</span>
+    </a>
+    <button class="loc" data-act="to-filters" aria-label="Change area"><span aria-hidden="true">📍</span><span id="navArea">All areas</span></button>
+    <span class="grow"></span>
+    <span class="mode" id="mode"></span>
+    <button class="btn ghost" data-act="near"><span aria-hidden="true">◎</span> Near me</button>
+    <button class="btn primary" data-act="open-add">Add a dish</button>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-in">
+    <div class="hero-copy">
+      <h1>Your seniors already know where to eat.</h1>
+      <p class="lead">Tell us what you can spend today. We build a breakfast, lunch and dinner plan from the dishes seniors rate highest near you.</p>
+      <div class="budget-box">
+        <div class="budget-top"><span>Today's budget</span><output id="bval">₹200</output></div>
+        <input id="budget" type="range" min="50" max="600" step="10" value="200" aria-label="Daily budget in rupees">
+        <div class="chips" id="presets">
+          <button class="chip" data-act="preset" data-b="100">₹100</button>
+          <button class="chip" data-act="preset" data-b="150">₹150</button>
+          <button class="chip" data-act="preset" data-b="250">₹250</button>
+          <button class="chip" data-act="preset" data-b="400">₹400</button>
+        </div>
+      </div>
+      <div class="cta">
+        <button class="btn light lg" data-act="auto">Plan my day</button>
+        <a class="btn outline lg" href="#browse">Browse dishes</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <img class="a1" src="/img/biryani.svg" alt="">
+      <img class="a2" src="/img/dosa.svg" alt="">
+      <img class="a3" src="/img/shawarma.svg" alt="">
+      <span class="float">★ 4.7 · 41 seniors recommend</span>
+    </div>
+  </div>
+</section>
+
+<main class="layout" id="browse">
+  <section class="browse" aria-label="Dishes">
+    <div class="filters" id="filters">
+      <div class="f-block"><h2 class="f-title">Where are you?</h2><div class="chips" id="areas"></div></div>
+      <div class="f-split">
+        <div class="f-block"><h2 class="f-title">Diet</h2>
+          <div class="seg" id="diet">
+            <button data-act="diet" data-v="any" aria-pressed="true">Any</button>
+            <button data-act="diet" data-v="veg" aria-pressed="false"><i class="vm v"></i>Veg</button>
+            <button data-act="diet" data-v="non" aria-pressed="false"><i class="vm n"></i>Non-veg</button>
+          </div>
+        </div>
+        <div class="f-block grow"><h2 class="f-title">Meal</h2><div class="chips" id="meals"></div></div>
+      </div>
+      <div class="search"><span aria-hidden="true">🔍</span><input id="q" type="search" placeholder="Search a dish or restaurant" aria-label="Search dishes"></div>
+    </div>
+
+    <div class="result-head">
+      <h2 id="count">Dishes</h2>
+      <label class="sort">Sort by
+        <select id="sort">
+          <option value="match">Best match</option>
+          <option value="rating">Top rated</option>
+          <option value="price">Price: low to high</option>
+          <option value="walk">Nearest</option>
+        </select>
+      </label>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <aside class="planner" id="planner" aria-label="Your day plan">
+    <button class="p-bar" data-act="toggle-plan" aria-expanded="false">
+      <span class="grip" aria-hidden="true"></span>
+      <span class="p-bar-text"><b id="barLeft">₹200</b> left · <span id="barCount">0</span> in your day</span>
+      <span class="chev" aria-hidden="true">▲</span>
+    </button>
+    <div class="p-body">
+      <h2>Your day</h2>
+      <div class="ringbox">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="trk" cx="60" cy="60" r="52"/><circle id="arc" class="arc" cx="60" cy="60" r="52" transform="rotate(-90 60 60)"/></svg>
+        <div class="mid"><b id="left">₹200</b><small>left of <span id="bTotal">₹200</span></small></div>
+      </div>
+      <div id="slots"></div>
+      <div class="p-sum"><span>Total <b id="total">₹0</b></span><span>Average rating <b id="avg">–</b></span></div>
+      <button class="btn primary block" data-act="auto">Auto-plan my day</button>
+      <div class="p-row"><button class="btn ghost" data-act="copy">Copy plan</button><button class="btn ghost" data-act="clear">Clear</button></div>
+    </div>
+  </aside>
+</main>
+
+<footer class="foot">Campus Plate. Prices and ratings come from students. Always check the menu board.</footer>
+
+<dialog id="addDlg">
+  <form id="addForm" autocomplete="off">
+    <div class="dlg-head"><h2>Add a dish</h2><button type="button" class="x" data-act="close-add" aria-label="Close">✕</button></div>
+    <label>Restaurant<select name="restaurant" id="fRest" required></select></label>
+    <label>Dish name<input name="name" maxlength="60" required placeholder="e.g. Podi idli"></label>
+    <div class="two">
+      <label>Price (₹)<input name="price" type="number" min="1" max="2000" required placeholder="80"></label>
+      <label>Meal<select name="meal"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snack</option></select></label>
+    </div>
+    <div class="radios" role="radiogroup" aria-label="Diet">
+      <label><input type="radio" name="diet" value="veg" checked> <i class="vm v"></i>Veg</label>
+      <label><input type="radio" name="diet" value="non"> <i class="vm n"></i>Non-veg</label>
+    </div>
+    <label>Senior tip (optional)<input name="tip" maxlength="120" placeholder="What should juniors know?"></label>
+    <label>Photo link (optional)<input name="image" type="url" placeholder="https://…"></label>
+    <p class="err" id="fErr" role="alert"></p>
+    <div class="dlg-foot"><button type="button" class="btn ghost" data-act="close-add">Cancel</button><button class="btn primary" type="submit">Add dish</button></div>
+  </form>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "campus-plate",
+  "version": "2.0.0",
+  "description": "Campus Plate: student meal planner. Pick your area, set a budget, eat what seniors trust.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2"
+  }
+}
